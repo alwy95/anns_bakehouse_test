@@ -8,6 +8,12 @@
         <field name="active" eval="True" />
     </record>
 
+    <record id="demo_currency_rate_usd" model="res.currency.rate">
+        <field name="name">2026-01-01</field>
+        <field name="currency_id" ref="base.USD" />
+        <field name="inverse_company_rate">18000</field>
+        <field name="company_id" eval="False" />
+    </record>
 
 
     <!-- Company -->
@@ -32,7 +38,6 @@
     </record>
 
 
-
     <!-- User -->
     <record id="base.user_admin" model="res.users">
         <field name="groups_id" eval="[(4, ref('purchase_approval_rule.group_purchase_approver'))]" />
@@ -44,7 +49,7 @@
 
     <record id="demo_user_alwy" model="res.users">
         <field name="name">Alwy</field>
-        <field name="login">alwymourteza1@gmail.com</field>
+        <field name="login">alwy</field>
         <field name="password">alwy</field>
         <field name="email">alwymourteza1@gmail.com</field>
         <field name="company_id" ref="demo_company_maju_jaya" />

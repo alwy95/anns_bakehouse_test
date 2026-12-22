@@ -45,18 +45,18 @@ class PurchaseOrder(models.Model):
 
         rules = approval_rule.search([
             ('company_id', '=', self.company_id.id),
-            ('minimum_nominal', '<=', self.amount_total),
             ('active', '=', True),
-        ], order='minimum_nominal desc', limit=1)
+        ])
 
         matched_rules = approval_rule
+        order_date = self.date_order or fields.Date.today()
 
         for rule in rules:
             rule_amount_in_po_currency = rule.currency_id._convert(
                 rule.minimum_nominal,
                 self.currency_id,
                 self.company_id,
-                self.date_order or fields.Date.today()
+                order_date,
             )
 
             if rule_amount_in_po_currency <= self.amount_total:
@@ -71,7 +71,7 @@ class PurchaseOrder(models.Model):
                 r.minimum_nominal, 
                 self.company_id.currency_id,
                 self.company_id,
-                self.date_order or fields.Date.today(),
+                order_date,
             )
         )
         
