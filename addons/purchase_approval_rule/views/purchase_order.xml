@@ -23,7 +23,7 @@
             </xpath>
 
             <xpath expr="//group[@name='invoice_info']" position="after">
-                <group name="purchase_approval">
+                <group name="purchase_approval" invisible="not approval_rule_id">
                     <field name="approval_rule_id" />
                     <field name="waiting_approval_date" />
                     <field name="approved_by" />

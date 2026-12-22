@@ -1,0 +1,14 @@
+<odoo>
+    <data>
+        <record id="ir_cron_po_approval_reminder" model="ir.cron">
+            <field name="name">Purchase Order: Send Approval Reminder (> 3 Days)</field>
+            <field name="model_id" ref="purchase.model_purchase_order" />
+            <field name="state">code</field>
+            <field name="code">model._cron_send_po_approval_reminder()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="active" eval="True" />
+            <field name="nextcall" eval="(DateTime.now() + relativedelta(days=1)).strftime('%Y-%m-%d 17:00:00')" />
+        </record>
+    </data>
+</odoo>

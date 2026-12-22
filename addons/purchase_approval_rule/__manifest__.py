@@ -7,7 +7,12 @@
     "depends": ['purchase'],
     "data": [
         # security
+        'security/security.xml',
         'security/ir.model.access.csv',
+
+        # data
+        'data/ir_cron_data.xml',
+        'data/mail_template_data.xml',
 
         # views
         'views/purchase_approval_rule.xml',
@@ -16,6 +21,9 @@
 
         # wizards
         'wizards/purchase_reject_reason.xml',
+
+        # reports
+        'reports/purchase_order_templates.xml',
     ],
     "installable": True,
     "application": True,

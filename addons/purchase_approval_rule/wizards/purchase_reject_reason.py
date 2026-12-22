@@ -20,7 +20,8 @@ class PurchaseRejectReason(models.TransientModel):
 
         order.write({
             'state': 'draft',
-            'approval_rule_id': False
+            'approval_rule_id': False,
+            'waiting_approval_date': False, 
         })
 
         order.message_post(
