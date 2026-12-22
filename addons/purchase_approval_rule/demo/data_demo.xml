@@ -8,7 +8,7 @@
         <field name="active" eval="True" />
     </record>
 
-    
+
 
     <!-- Company -->
     <record id="demo_company_maju_jaya" model="res.company">
@@ -34,6 +34,14 @@
 
 
     <!-- User -->
+    <record id="base.user_admin" model="res.users">
+        <field name="groups_id" eval="[(4, ref('purchase_approval_rule.group_purchase_approver'))]" />
+        <field name="company_ids" eval="[
+            (4, ref('demo_company_maju_jaya')),
+            (4, ref('demo_company_alfamidi'))
+        ]"/>
+    </record>
+
     <record id="demo_user_alwy" model="res.users">
         <field name="name">Alwy</field>
         <field name="login">alwymourteza1@gmail.com</field>
@@ -53,6 +61,7 @@
         <field name="name">Paula</field>
         <field name="login">paula</field>
         <field name="password">paula</field>
+        <field name="email">alwymourteza1@gmail.com</field>
         <field name="groups_id" eval="[(4, ref('purchase_approval_rule.group_purchase_approver'))]" />
         <field name="company_id" ref="demo_company_maju_jaya" />
         <field name="company_ids" eval="[(6, 0, [ref('demo_company_maju_jaya')])]" />
@@ -68,6 +77,7 @@
         <field name="name">Renata</field>
         <field name="login">renata</field>
         <field name="password">renata</field>
+        <field name="email">alwymourteza1@gmail.com</field>
         <field name="company_id" ref="demo_company_alfamidi" />
         <field name="company_ids" eval="[(6, 0, [ref('demo_company_alfamidi')])]" />
         <field name="groups_id"
@@ -81,6 +91,7 @@
         <field name="name">Wisnu</field>
         <field name="login">wisnu</field>
         <field name="password">wisnu</field>
+        <field name="email">alwymourteza1@gmail.com</field>
         <field name="company_id" ref="demo_company_maju_jaya" />
         <field name="company_ids" eval="[(6, 0, [ref('demo_company_maju_jaya')])]" />
         <field name="groups_id"
@@ -94,6 +105,7 @@
         <field name="name">Koala</field>
         <field name="login">koala</field>
         <field name="password">koala</field>
+        <field name="email">alwymourteza1@gmail.com</field>
         <field name="company_id" ref="demo_company_alfamidi" />
         <field name="company_ids" eval="[(6, 0, [ref('demo_company_alfamidi')])]" />
         <field name="groups_id"
@@ -107,6 +119,7 @@
         <field name="name">Sanjaya</field>
         <field name="login">sanjaya</field>
         <field name="password">sanjaya</field>
+        <field name="email">alwymourteza1@gmail.com</field>
         <field name="company_id" ref="demo_company_maju_jaya" />
         <field name="company_ids" eval="[(6, 0, [ref('demo_company_maju_jaya')])]" />
         <field name="groups_id"
@@ -115,7 +128,6 @@
             ref('purchase.group_purchase_user'),
         ])]" />
     </record>
-
 
 
     <!-- Purchase Approval Rule -->
@@ -146,7 +158,6 @@
             eval="[(6, 0, [ref('demo_user_alwy'), ref('demo_user_renata')])]" />
         <field name="active" eval="True" />
     </record>
-
 
 
     <!-- Reject Status -->
