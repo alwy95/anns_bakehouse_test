@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_purchase_approval_rule,purchase_approval_rule,model_purchase_approval_rule,,1,1,1,1
+access_purchase_reject_status,purchase_reject_status,model_purchase_reject_status,,1,1,1,1
