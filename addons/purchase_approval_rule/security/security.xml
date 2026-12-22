@@ -2,7 +2,7 @@
     <data>
         <!-- Group -->
         <record id="group_purchase_approver" model="res.groups">
-            <field name="name">Purchase Approval Rule</field>
+            <field name="name">Purchase Approval</field>
             <field name="category_id" ref="base.module_category_inventory_purchase" />
             <field name="implied_ids" eval="[(4, ref('purchase.group_purchase_user'))]" />
         </record>

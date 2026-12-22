@@ -1,9 +1,14 @@
 {
     "name": "Purchase Approval Rule",
     "version": "1.0",
+    "category": "Purchase",
+    "summary": "Multi-level Purchase Order approval rules based on minimum amount",
+    "description": """
+        Manage dynamic approval rules for Purchase Orders based on minimum amount,
+        currency, company, and designated approvers.
+    """,
     "author": "Alwy",
     'license': 'LGPL-3',
-    "category": "Purchase",
     "depends": ['purchase'],
     "data": [
         # security
@@ -26,5 +31,9 @@
         'reports/purchase_order_templates.xml',
     ],
     "installable": True,
-    "application": True,
+    "application": False,
+    "auto_install": True,
+    'demo': [
+        'demo/data_demo.xml',
+    ],
 }

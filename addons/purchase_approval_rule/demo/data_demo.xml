@@ -1,0 +1,164 @@
+<odoo>
+    <!-- Currency -->
+    <record id="base.IDR" model="res.currency">
+        <field name="active" eval="True" />
+    </record>
+
+    <record id="base.USD" model="res.currency">
+        <field name="active" eval="True" />
+    </record>
+
+    
+
+    <!-- Company -->
+    <record id="demo_company_maju_jaya" model="res.company">
+        <field name="name">PT Maju Jaya</field>
+        <field name="currency_id" ref="base.IDR" />
+        <field name="street">Jl. Jenderal Sudirman No. 123</field>
+        <field name="city">Jakarta Selatan</field>
+        <field name="country_id" ref="base.id" />
+        <field name="phone">021-5000123</field>
+        <field name="email">info@example.com</field>
+    </record>
+
+    <record id="demo_company_alfamidi" model="res.company">
+        <field name="name">PT Alfamidi</field>
+        <field name="currency_id" ref="base.IDR" />
+        <field name="street">Jl. Gatot Subroto Kav. 45</field>
+        <field name="city">Bandung</field>
+        <field name="country_id" ref="base.id" />
+        <field name="phone">022-7000456</field>
+        <field name="email">contact@example.com</field>
+    </record>
+
+
+
+    <!-- User -->
+    <record id="demo_user_alwy" model="res.users">
+        <field name="name">Alwy</field>
+        <field name="login">alwymourteza1@gmail.com</field>
+        <field name="password">alwy</field>
+        <field name="email">alwymourteza1@gmail.com</field>
+        <field name="company_id" ref="demo_company_maju_jaya" />
+        <field name="company_ids" eval="[(6, 0, [ref('demo_company_maju_jaya'), ref('demo_company_alfamidi')])]" />
+        <field name="groups_id"
+            eval="[(6, 0, [
+            ref('base.group_user'),
+            ref('purchase.group_purchase_manager'),
+            ref('purchase_approval_rule.group_purchase_approver'),
+        ])]" />
+    </record>
+
+    <record id="demo_user_paula" model="res.users">
+        <field name="name">Paula</field>
+        <field name="login">paula</field>
+        <field name="password">paula</field>
+        <field name="groups_id" eval="[(4, ref('purchase_approval_rule.group_purchase_approver'))]" />
+        <field name="company_id" ref="demo_company_maju_jaya" />
+        <field name="company_ids" eval="[(6, 0, [ref('demo_company_maju_jaya')])]" />
+        <field name="groups_id"
+            eval="[(6, 0, [
+            ref('base.group_user'),
+            ref('purchase.group_purchase_manager'),
+            ref('purchase_approval_rule.group_purchase_approver'),
+        ])]" />
+    </record>
+
+    <record id="demo_user_renata" model="res.users">
+        <field name="name">Renata</field>
+        <field name="login">renata</field>
+        <field name="password">renata</field>
+        <field name="company_id" ref="demo_company_alfamidi" />
+        <field name="company_ids" eval="[(6, 0, [ref('demo_company_alfamidi')])]" />
+        <field name="groups_id"
+            eval="[(6, 0, [
+            ref('base.group_user'),
+            ref('purchase.group_purchase_manager'),
+        ])]" />
+    </record>
+
+    <record id="demo_user_wisnu" model="res.users">
+        <field name="name">Wisnu</field>
+        <field name="login">wisnu</field>
+        <field name="password">wisnu</field>
+        <field name="company_id" ref="demo_company_maju_jaya" />
+        <field name="company_ids" eval="[(6, 0, [ref('demo_company_maju_jaya')])]" />
+        <field name="groups_id"
+            eval="[(6, 0, [
+            ref('base.group_user'),
+            ref('purchase.group_purchase_manager'),
+        ])]" />
+    </record>
+
+    <record id="demo_user_koala" model="res.users">
+        <field name="name">Koala</field>
+        <field name="login">koala</field>
+        <field name="password">koala</field>
+        <field name="company_id" ref="demo_company_alfamidi" />
+        <field name="company_ids" eval="[(6, 0, [ref('demo_company_alfamidi')])]" />
+        <field name="groups_id"
+            eval="[(6, 0, [
+            ref('base.group_user'),
+            ref('purchase.group_purchase_user'),
+        ])]" />
+    </record>
+
+    <record id="demo_user_sanjaya" model="res.users">
+        <field name="name">Sanjaya</field>
+        <field name="login">sanjaya</field>
+        <field name="password">sanjaya</field>
+        <field name="company_id" ref="demo_company_maju_jaya" />
+        <field name="company_ids" eval="[(6, 0, [ref('demo_company_maju_jaya')])]" />
+        <field name="groups_id"
+            eval="[(6, 0, [
+            ref('base.group_user'),
+            ref('purchase.group_purchase_user'),
+        ])]" />
+    </record>
+
+
+
+    <!-- Purchase Approval Rule -->
+    <record id="demo_rule_manager" model="purchase.approval.rule">
+        <field name="name">Approval Manager</field>
+        <field name="minimum_nominal">10000000</field>
+        <field name="currency_id" ref="base.IDR" />
+        <field name="company_id" ref="demo_company_maju_jaya" />
+        <field name="approver_ids" eval="[(6, 0, [ref('demo_user_paula'), ref('demo_user_wisnu')])]" />
+        <field name="active" eval="True" />
+    </record>
+
+    <record id="demo_rule_direktur" model="purchase.approval.rule">
+        <field name="name">Approval Direktur</field>
+        <field name="minimum_nominal">50000000</field>
+        <field name="currency_id" ref="base.IDR" />
+        <field name="company_id" ref="demo_company_maju_jaya" />
+        <field name="approver_ids" eval="[(6, 0, [ref('demo_user_alwy')])]" />
+        <field name="active" eval="True" />
+    </record>
+
+    <record id="demo_rule_alfamidi" model="purchase.approval.rule">
+        <field name="name">Base Approval</field>
+        <field name="minimum_nominal">25000000</field>
+        <field name="currency_id" ref="base.IDR" />
+        <field name="company_id" ref="demo_company_alfamidi" />
+        <field name="approver_ids"
+            eval="[(6, 0, [ref('demo_user_alwy'), ref('demo_user_renata')])]" />
+        <field name="active" eval="True" />
+    </record>
+
+
+
+    <!-- Reject Status -->
+    <record id="demo_reject_status_1" model="purchase.reject.status">
+        <field name="name">Exceeds allocated department budget</field>
+    </record>
+
+    <record id="demo_reject_status_2" model="purchase.reject.status">
+        <field name="name">Requires revision on item quantity or price </field>
+    </record>
+
+    <record id="demo_reject_status_3" model="purchase.reject.status">
+        <field name="name">Item specification does not match requirements</field>
+    </record>
+</odoo>
