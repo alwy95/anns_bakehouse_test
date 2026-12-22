@@ -22,6 +22,7 @@ docker compose up -d
 4. Setup Odoo
 - buatkan outgoing mail servers agar pengiriman email dapat dilakukan
 - pastikan company yg terpilih pada user yang sedang login company2 yang ada di demo
+- anda dapat mengubah email2 terkait pada user demo
 
 5. Update module
 ```
