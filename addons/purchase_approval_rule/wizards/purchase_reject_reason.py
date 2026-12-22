@@ -1,5 +1,6 @@
-from odoo import models, fields, api
 from markupsafe import Markup
+
+from odoo import models, fields, api
 
 
 class PurchaseRejectReason(models.TransientModel):

@@ -123,3 +123,38 @@ class PurchaseOrder(models.Model):
         self.with_context(tracking_disable=True).write({'state': 'draft'})
 
         return super().button_confirm()
+
+
+    @api.model
+    def _cron_send_po_approval_reminder(self):
+        limit_date = fields.Datetime.now() - timedelta(days=3)
+        
+        overdue_orders = self.search([
+            ('state', '=', 'waiting_approval'),
+            ('waiting_approval_date', '<=', limit_date),
+        ])
+
+        template = self.env.ref(
+            'purchase_approval_rule.email_template_purchase_order_approval_reminder',
+            raise_if_not_found=False
+        )
+
+        if not template:
+            return
+
+        for order in overdue_orders:
+            pending_activities = order.activity_ids.filtered(
+                lambda activity: activity.summary and 'Approval Needed' in activity.summary
+            )
+            approvers = pending_activities.mapped('user_id')
+
+            partner_ids = approvers.mapped('partner_id').ids
+
+            if partner_ids:
+                template.send_mail(
+                    order.id,
+                    force_send=True,
+                    email_values={
+                        'recipient_ids': [(6, 0, partner_ids)],
+                    }
+                )
