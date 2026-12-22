@@ -3,6 +3,7 @@ from odoo.exceptions import ValidationError
 
 
 class PurchaseApprovalRule(models.Model):
+    """Define approval rules and thresholds for purchase orders."""
     _name = 'purchase.approval.rule'
     _description = 'Purchase Approval Rule'
 
@@ -23,6 +24,7 @@ class PurchaseApprovalRule(models.Model):
 
     @api.constrains('minimum_nominal')
     def _check_minimum_nominal(self):
+        """Ensure minimum_nominal is greater than zero."""
         for rec in self:
             if rec.minimum_nominal <= 0:
                 raise ValidationError("Minimum nominal must be greater than 0!")

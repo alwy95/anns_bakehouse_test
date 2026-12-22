@@ -18,6 +18,7 @@ class TestPurchaseApprovalRule(TransactionCase):
 
         # Groups
         group_purchase_user = cls.env.ref('purchase.group_purchase_user')
+        group_purchase_manager = cls.env.ref('purchase.group_purchase_manager')
         group_approver = cls.env.ref('purchase_approval_rule.group_purchase_approver')
 
 
@@ -38,13 +39,13 @@ class TestPurchaseApprovalRule(TransactionCase):
             **user_vals_base,
             'name': 'User Manager',
             'login': 'user_manager',
-            'groups_id': [(6, 0, [group_purchase_user.id, group_approver.id])],
+            'groups_id': [(6, 0, [group_purchase_manager.id, group_approver.id])],
         })
         cls.user_director = cls.env['res.users'].create({
             **user_vals_base,
             'name': 'User Director',
             'login': 'user_director',
-            'groups_id': [(6, 0, [group_purchase_user.id, group_approver.id])],
+            'groups_id': [(6, 0, [group_purchase_manager.id, group_approver.id])],
         })
 
 
@@ -92,8 +93,8 @@ class TestPurchaseApprovalRule(TransactionCase):
         })
 
 
-    # SKENARIO 1: PO di bawah batas langsung terkonfirmasi (8jt)
     def test_01_po_below_limit_auto_confirm(self):
+        """SCENARIO 1: PO below the threshold is immediately confirmed"""
         po = self._create_po(amount=8000000, user=self.user_staff)
         
         po.button_confirm()
@@ -110,8 +111,8 @@ class TestPurchaseApprovalRule(TransactionCase):
         )
 
 
-    # SKENARIO 2: PO di atas batas masuk Waiting Approval
     def test_02_po_above_limit_waiting_approval(self):
+        """SCENARIO 2: PO above the threshold moves to Waiting Approval"""
         po = self._create_po(amount=15000000, user=self.user_staff)
 
         po.button_confirm()
@@ -129,8 +130,8 @@ class TestPurchaseApprovalRule(TransactionCase):
         )
 
 
-    # SKENARIO 3: Pemilihan aturan dengan nominal tertinggi saat dua aturan terpenuhi
     def test_03_select_highest_nominal_rule(self):
+        """SCENARIO 3: Selection of the highest nominal rule when multiple rules match"""
         po = self._create_po(amount=60000000, user=self.user_staff)
         
         po.button_confirm()
@@ -144,8 +145,8 @@ class TestPurchaseApprovalRule(TransactionCase):
         )
 
 
-    # SKENARIO 4: User bukan approver gagal approve (dan approver yang sah berhasil approve)
     def test_04_non_approver_cannot_approve(self):
+        """SCENARIO 4: Non-approver fails to approve (and authorized approver succeeds)"""
         po = self._create_po(amount=60000000, user=self.user_staff)
 
         po.button_confirm()

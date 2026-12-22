@@ -4,6 +4,7 @@ from odoo import models, fields, api
 
 
 class PurchaseRejectReason(models.TransientModel):
+    """Wizard to capture rejection reason and revert Purchase Order to draft."""
     _name = 'purchase.reject.reason'
     _description = 'Purchase Reject Reason'
 
@@ -17,12 +18,14 @@ class PurchaseRejectReason(models.TransientModel):
 
 
     def action_reject(self):
+        """Reset PO state to draft, log rejection reason in chatter, and close wizard."""
         order = self.env['purchase.order'].browse(self.env.context.get('active_id'))
 
         order.write({
             'state': 'draft',
             'approval_rule_id': False,
             'waiting_approval_date': False, 
+            'reject_reason': self.reason, 
         })
 
         order.message_post(

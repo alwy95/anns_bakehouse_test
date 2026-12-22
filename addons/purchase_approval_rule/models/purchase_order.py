@@ -5,6 +5,7 @@ from odoo.exceptions import UserError
 
 
 class PurchaseOrder(models.Model):
+    """Extend purchase.order to support approval rules and multi-step approval workflow."""
     _inherit = 'purchase.order'
 
     state = fields.Selection(selection_add=[('waiting_approval', 'Waiting Approval')])
@@ -13,6 +14,7 @@ class PurchaseOrder(models.Model):
     approved_by = fields.Many2one('res.users', string='Approver By', readonly=True, copy=False)
     approved_date = fields.Datetime(string='Approved Date', readonly=True, copy=False)
     is_approver = fields.Boolean(string='Is Approver?', compute='_compute_is_approver')
+    reject_reason = fields.Text(string='Reject Reason', readonly=True)
     waiting_approval_date = fields.Datetime(string='Waiting Approval Date', copy=False)
 
 
@@ -41,6 +43,7 @@ class PurchaseOrder(models.Model):
 
 
     def _get_applicable_approval_rule(self):
+        """Return the highest matching approval rule based on converted PO total amount."""
         approval_rule = self.env['purchase.approval.rule']
 
         rules = approval_rule.search([
@@ -77,6 +80,7 @@ class PurchaseOrder(models.Model):
         
 
     def button_confirm(self):
+        """Route PO to waiting_approval if an approval rule applies, otherwise confirm normally."""
         orders_to_confirm = self.env['purchase.order']
 
         for order in self:
@@ -88,6 +92,7 @@ class PurchaseOrder(models.Model):
                         'state': 'waiting_approval',
                         'approval_rule_id': rule.id,
                         'waiting_approval_date': fields.Datetime.now(),
+                        'reject_reason': False,
                     })
 
                     for approver in rule.approver_ids:
@@ -109,6 +114,7 @@ class PurchaseOrder(models.Model):
 
 
     def action_approve(self):
+        """Validate approver, log approval details, and confirm the Purchase Order."""
         for order in self:
             if order.state != 'waiting_approval' or not order.is_approver:
                 raise UserError("You are not authorized to approve this Purchase Order!")
@@ -127,6 +133,7 @@ class PurchaseOrder(models.Model):
 
     @api.model
     def _cron_send_po_approval_reminder(self):
+        """Send email reminders to approvers for POs waiting approval for more than 3 days."""
         limit_date = fields.Datetime.now() - timedelta(days=3)
         
         overdue_orders = self.search([

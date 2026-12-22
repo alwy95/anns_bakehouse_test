@@ -1,12 +1,12 @@
 <odoo>
-    <data>
-        <!-- Group -->
-        <record id="group_purchase_approver" model="res.groups">
-            <field name="name">Purchase Approval</field>
-            <field name="category_id" ref="base.module_category_inventory_purchase" />
-            <field name="implied_ids" eval="[(4, ref('purchase.group_purchase_user'))]" />
-        </record>
+    <!-- Group -->
+    <record id="group_purchase_approver" model="res.groups">
+        <field name="name">Purchase Approval</field>
+        <field name="category_id" ref="base.module_category_inventory_purchase" />
+        <field name="implied_ids" eval="[(4, ref('purchase.group_purchase_user'))]" />
+    </record>
 
+    <data noupdate="1">
         <!-- Rule -->
         <record id="rule_purchase_approval_rule_multi_company" model="ir.rule">
             <field name="name">Purchase Approval Rule: Multi-Company</field>

@@ -1,5 +1,5 @@
 <odoo>
-    <data>
+    <data noupdate="1">
         <record id="ir_cron_po_approval_reminder" model="ir.cron">
             <field name="name">Purchase Order: Send Approval Reminder (> 3 Days)</field>
             <field name="model_id" ref="purchase.model_purchase_order" />

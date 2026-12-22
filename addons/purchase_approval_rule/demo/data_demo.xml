@@ -9,7 +9,7 @@
     </record>
 
     <record id="demo_currency_rate_usd" model="res.currency.rate">
-        <field name="name">2026-01-01</field>
+        <field name="name">2026-12-01</field>
         <field name="currency_id" ref="base.USD" />
         <field name="inverse_company_rate">18000</field>
         <field name="company_id" eval="False" />
@@ -40,6 +40,7 @@
 
     <!-- User -->
     <record id="base.user_admin" model="res.users">
+        <field name="email">alwymourteza1@gmail.com</field>
         <field name="groups_id" eval="[(4, ref('purchase_approval_rule.group_purchase_approver'))]" />
         <field name="company_ids" eval="[
             (4, ref('demo_company_maju_jaya')),
