@@ -12,6 +12,10 @@
         # views
         'views/purchase_approval_rule.xml',
         'views/purchase_reject_status.xml',
+        'views/purchase_order.xml',
+
+        # wizards
+        'wizards/purchase_reject_reason.xml',
     ],
     "installable": True,
     "application": True,

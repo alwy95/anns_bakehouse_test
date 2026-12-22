@@ -1,0 +1,57 @@
+<odoo>
+    <!-- formview -->
+    <record id="formview_purchase_order_approval_inherit" model="ir.ui.view">
+        <field name="name">formview_purchase_order_approval_inherit</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@id='draft_confirm']" position="after">
+                <button 
+                    name="action_approve" 
+                    type="object" 
+                    string="Approve" 
+                    class="btn-primary"
+                    invisible="not is_approver or state != 'waiting_approval'" 
+                />
+
+                <button 
+                    name="action_open_reject" 
+                    type="object" 
+                    string="Reject" 
+                    invisible="not is_approver or state != 'waiting_approval'" 
+                />
+            </xpath>
+
+            <xpath expr="//group[@name='invoice_info']" position="after">
+                <group name="purchase_approval">
+                    <field name="approval_rule_id" />
+                    <field name="waiting_approval_date" />
+                    <field name="approved_by" />
+                    <field name="approved_date" />
+                    <field name="is_approver" invisible="1" />
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+
+    <!-- searchview -->
+    <record id="searchview_purchase_order_approval" model="ir.ui.view">
+        <field name="name">searchview_purchase_order_approval</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.view_purchase_order_filter" />
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='my_purchases']" position="after">
+                <filter 
+                    name="my_approvals" 
+                    string="My Approvals"
+                    domain="[
+                        ('state', '=', 'waiting_approval'), 
+                        ('activity_ids.user_id', 'in', [uid]),
+                        ('activity_ids.summary', 'ilike', 'Approval Needed:')
+                    ]" 
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

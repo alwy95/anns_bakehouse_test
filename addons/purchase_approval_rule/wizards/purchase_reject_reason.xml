@@ -1,0 +1,21 @@
+<odoo>
+    <!-- formview -->
+    <record id="formview_purchase_reject_reason" model="ir.ui.view">
+        <field name="name">formview_purchase_reject_reason</field>
+        <field name="model">purchase.reject.reason</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="reject_status_id" />
+                    <field name="reason" />
+                </group>
+
+                <footer>
+                    <button name="action_reject" type="object" string="Reject" class="btn-primary" />
+                    <button name="cancel" special="cancel" string="Cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
