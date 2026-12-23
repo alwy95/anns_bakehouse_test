@@ -3,26 +3,26 @@
 
 ### Instalasi & Konfigurasi
 
-1. Clone repositori ini ke komputer lokal anda: 
+1. Clone repositori ini ke komputer lokal: 
 ```
 git clone https://github.com/alwy95/anns_bakehouse_test.git
 cd anns_bakehouse_test
 ```
 
-2. Jalankan command dibawah ini, setelah itu buka `http://localhost:8069`
-```
-docker compose up -d
-```
+2. Jalankan command dibawah ini
+- buat file odoo.conf didalam folder conf, ambil contoh isinya dari odoo.conf.example
+- Jalankan command `docker compose up -d` 
+- lalu buka `http://localhost:8069`
+
 
 3. Buat database baru & install module melalui UI Odoo
-- diawal pembuatan database baru anda bisa men-set email login dan password dengan nama "admin" atau boleh nama dari anda sendiri
+- diawal pembuatan database baru bisa men-set email login dan password dengan nama "admin" atau boleh menentukan sendiri namanya
 - ceklist demo data
 - setelah database berhasil dibuat, login dan aktifkan developer mode lalu ke menu apps dan cari module purchase_approval_rule, lalu install
 
 4. Setup Odoo
-- buatkan outgoing mail servers agar pengiriman email dapat dilakukan
+- buatkan outgoing mail servers agar pengiriman email dapat dilakukan dan email2 yang terkait pada user demo dapat diubah untuk menyesuaikan email akan dikirim dan diterima kemana
 - pastikan company yg terpilih pada user yang sedang login adalah company2 yang ada di demo
-- anda dapat mengubah email2 terkait pada user demo
 
 5. Update module
 ```
@@ -82,4 +82,4 @@ docker compose start odoo18
 
 ### Hal yang Belum Sempat Dikerjakan
 
-1. Perubahan setelah approval: masih butuh waktu lagi untuk mengerjakannya, adapun pendekatannya ketika amount_total PO nilainya berubah setelah diapprove maka akan muncul popup/wizard yang menegaskan ke user yang mengubahnya "Perubahan harga pada PO setelah di approve maka statusnya akan kembali lagi ke draft. Apakah anda yakin perubahan pada PO ini ?" jika ya maka akan kembali ke status draft dan akan meninggalkan pesan di chatter
+1. Perubahan setelah approval: masih butuh waktu lagi untuk mengerjakannya, adapun pendekatannya ketika amount_total PO nilainya berubah setelah diapprove maka akan muncul popup/wizard yang menegaskan ke user yang mengubahnya "Perubahan harga pada PO setelah di approve akan membuat status menjadi Draft. Apakah anda yakin perubahan pada PO ini ?" jika iya maka akan kembali ke status draft dan akan meninggalkan pesan di chatter
